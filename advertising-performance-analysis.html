@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advertising Performance Analysis | Suyash Yadav</title>
+  <meta name="description" content="September 2026 advertising performance case study: Power BI reporting, ROAS sensitivity, account concentration and zero-spend revenue checks.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'], mono: ['"JetBrains Mono"','monospace'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { --ink:#252525; --muted:#686868; --line:#DADADA; --blue:#4779A8; --green:#3F806B; --red:#A86B6B; --grid:#EAEAEA; }
+    body { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+    .glass-nav { background:rgba(255,255,255,.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(218,218,218,.9); }
+    .eyebrow { font:600 10px "JetBrains Mono",monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+    .app-frame { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 5px 18px rgba(37,37,37,.05); }
+    .window-bar { min-height:39px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 13px; border-bottom:1px solid #EAEAEA; }
+    .dots { display:flex; gap:5px; flex-shrink:0; }
+    .dots i { width:8px; height:8px; border-radius:50%; display:block; background:#cbd5e1; }
+    .dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+    .metric { border:1px solid var(--line); border-radius:12px; padding:14px 15px; background:#fff; }
+    .investigation { border:1px solid var(--line); border-radius:16px; background:#fff; padding:19px; }
+    .chart-frame { width:100%; aspect-ratio:1.93; background:#fff; border:1px solid #E6E6E6; border-radius:10px; overflow:hidden; display:flex; align-items:center; }
+    .chart-frame img { display:block; width:100%; height:100%; object-fit:contain; }
+    .takeaway { border-left:3px solid var(--blue); background:#F8FAFC; padding:13px 15px; border-radius:0 10px 10px 0; }
+    @media(max-width:767px){ .investigation{padding:14px}.chart-frame{aspect-ratio:1.93} }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html#dashboards" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to portfolio</a>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/Suyashhh-yadav/advertising-performance-analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold hover:border-slate-400 hover:bg-slate-50 transition-colors"><i data-lucide="github" class="w-4 h-4"></i><span class="hidden sm:inline">View GitHub repo</span><span class="sm:hidden">GitHub</span></a>
+        <a href="assets/images/dashboard_advertising_roas.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition-colors"><i data-lucide="maximize-2" class="w-4 h-4"></i> Open dashboard image</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-mono font-semibold uppercase tracking-wider">Featured case study</span>
+          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">Original September 2026 analysis</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">Advertising Performance Analysis</h1>
+        <p class="mt-3 text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">A 3.69x ROAS headline looks strong. I checked whether the spend and revenue behind it tell the same story.</p>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">I reviewed daily advertising spend and reported revenue, then broke performance down by week and account. The aim was not just to report return, but to identify where the metric was sensitive to unusual records before it informed a budget decision.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 mt-6 max-w-5xl">
+        <div class="metric"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Blended ROAS</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">3.69x</div><div class="text-[11px] text-slate-500 mt-1">Reported revenue ÷ spend</div></div>
+        <div class="metric"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Ad spend</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">$14,825.74</div><div class="text-[11px] text-slate-500 mt-1">September total</div></div>
+        <div class="metric"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Reported revenue</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">$54,641.80</div><div class="text-[11px] text-slate-500 mt-1">September total</div></div>
+        <div class="metric"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Zero-spend days</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">7</div><div class="text-[11px] text-slate-500 mt-1">6 had reported revenue</div></div>
+      </div>
+
+      <div class="app-frame mt-7">
+        <div class="window-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="text-[10px] sm:text-xs font-mono text-slate-500">POWER BI · ADVERTISING PERFORMANCE &amp; ROAS · SEP 2026</span>
+          <span class="text-[10px] text-slate-400 hidden sm:block">Original dashboard work sample</span>
+        </div>
+        <img src="assets/images/dashboard_advertising_roas.jpg" alt="Power BI advertising performance dashboard showing daily spend and revenue, account-level performance and weekly ROAS for September 2026" class="w-full h-auto block bg-slate-100">
+      </div>
+      <p class="text-[11px] text-slate-500 mt-2">Original Power BI dashboard built from the September assessment workbook. The source workbook is not published; the figures and charts below are aggregate results from that original analysis.</p>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 sm:mt-14">
+      <div class="max-w-3xl mb-6">
+        <div class="eyebrow mb-2">Three checks behind the headline</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">What changed when I looked beneath blended ROAS?</h2>
+        <p class="text-sm text-slate-600 mt-2">The same monthly total can hide a low-spend outlier, account concentration and revenue recorded on dates with no matching spend.</p>
+      </div>
+
+      <div class="space-y-4">
+        <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-4">
+            <div class="eyebrow">01 / Weekly efficiency</div>
+            <h3 class="text-xl font-bold tracking-tight mt-2">Was the return stable as spend moved?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">The first partial period (Sep 1–6) showed <strong class="text-slate-900">546.70x ROAS</strong> on just <strong class="text-slate-900">$13.94 spend</strong>. Once that tiny-denominator outlier is separated, weekly ROAS ranged from 4.72x to 2.86x across the next full weeks, then sat near 3.1x.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">A very high ratio from negligible spend should not be treated as scalable performance. The weekly pattern is a signal to monitor—not proof that higher spend caused lower ROAS.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="chart-frame"><img src="assets/images/ad-weekly-roas.png" alt="Weekly ROAS for September 2026, with the 546.70x low-spend partial-week outlier called out separately" loading="lazy"></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">The line follows the four subsequent reporting periods; the 546.70x low-spend partial period is called out separately rather than forcing the remaining values onto an unreadable scale.</p>
+          </div>
+        </article>
+
+        <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-4">
+            <div class="eyebrow">02 / Account concentration</div>
+            <h3 class="text-xl font-bold tracking-tight mt-2">Where was the budget concentrated?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">One account group absorbed <strong class="text-slate-900">66.6% of spend</strong> but contributed 53.1% of reported revenue. A second accounted for 28.2% of spend and 24.5% of revenue. Smaller and unresolved rows represented 5.2% of spend but 22.3% of revenue, including one combined-ID record.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">The result is highly dependent on the main account, while low-spend rows show unusually high revenue relative to spend. One combined-account record also needs mapping review before reallocating budget.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="chart-frame"><img src="assets/images/ad-account-concentration.png" alt="Anonymised account-group comparison of share of ad spend and share of reported revenue" loading="lazy"></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">Blue and green markers compare spend share with reported-revenue share. The aligned values show the percentage-point gap; account identifiers are anonymised, and the residual group includes smaller and combined-ID rows.</p>
+          </div>
+        </article>
+
+        <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-4">
+            <div class="eyebrow">03 / Revenue attribution</div>
+            <h3 class="text-xl font-bold tracking-tight mt-2">How much revenue appeared without recorded spend?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Seven daily records had zero recorded spend. Six still reported revenue, totalling <strong class="text-slate-900">$5,585.30</strong>—about <strong class="text-slate-900">10.2%</strong> of the month’s reported revenue.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Sensitivity check</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Removing revenue from zero-spend dates while leaving spend unchanged reduces blended ROAS from 3.69x to <strong>3.31x</strong>. This is a sensitivity scenario, not a corrected attribution result.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="chart-frame"><img src="assets/images/ad-zero-spend-revenue.png" alt="Reported revenue recorded on the seven September days with zero recorded ad spend" loading="lazy"></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">The timeline shows daily revenue values on each date with $0 recorded spend. Possible explanations include attribution lag, organic spillover or missing spend records; daily aggregates cannot identify the root cause.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+        <div class="eyebrow mb-2">What I would take to the business</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Validate the measurement before moving the budget.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
+          <div><h3 class="text-sm font-bold">Reconcile attribution</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Compare conversion timestamps and attribution windows with recorded spend to explain revenue on zero-spend dates.</p></div>
+          <div><h3 class="text-sm font-bold">Resolve account mapping</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Investigate the combined-ID row and validate the unusually high revenue-to-spend ratios in smaller accounts.</p></div>
+          <div><h3 class="text-sm font-bold">Use comparable periods</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Monitor full-week efficiency and confirm the meaning of the repeated $15,000 budget field before using it for pacing.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <div class="eyebrow mb-2">Tools and approach</div>
+          <p class="text-sm text-slate-700 leading-relaxed"><strong>Power BI and DAX</strong> for the reporting view; <strong>Excel and Python</strong> for independent metric checks, aggregation and sensitivity analysis.</p>
+        </div>
+        <div>
+          <div class="eyebrow mb-2">Scope and limitations</div>
+          <p class="text-sm text-slate-600 leading-relaxed">September 1–30, 2026. ROAS is reported revenue divided by recorded ad spend—not profit or proof of incremental return. The data do not include margin, refunds or conversion-level timestamps, so root cause and profitability cannot be established. The original assessment workbook is not published.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-9 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+      <span>Advertising Performance Analysis · September 2026</span>
+      <a href="index.html#dashboards" class="font-semibold hover:text-blue-700">Back to Suyash Yadav’s portfolio</a>
+    </footer>
+  </main>
+  <script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>
