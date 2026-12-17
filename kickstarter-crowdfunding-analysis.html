@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kickstarter Crowdfunding Analysis | Suyash Yadav</title>
+  <meta name="description" content="Kickstarter campaign analysis covering outcome mix, goal-band success shares and annual trends, with a separate 2018 Tableau comparison.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"JetBrains Mono"','monospace']}}}};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{--ink:#17243A;--muted:#5F6B7A;--line:#D9E0E8;--blue:#477DB4;--navy:#1F3B68}
+    body{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+    .glass-nav{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .eyebrow{font:600 10px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+    .app-frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(23,36,58,.05)}
+    .window-bar{min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;border-bottom:1px solid #EAEAEA}
+    .dots{display:flex;gap:5px;flex-shrink:0}.dots i{width:8px;height:8px;border-radius:50%;display:block;background:#cbd5e1}.dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+    .investigation{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px}
+    .chart-frame{width:100%;aspect-ratio:20/10;background:#fff;border:1px solid #E6EAF0;border-radius:10px;overflow:hidden;display:flex;align-items:center}
+    .chart-frame img{display:block;width:100%;height:100%;object-fit:contain}
+    .fact{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px}
+    @media(max-width:767px){.investigation{padding:14px}.chart-frame{aspect-ratio:16/10}}
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+<header class="fixed top-0 inset-x-0 z-50 glass-nav">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href="index.html#dashboards" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to portfolio</a>
+    <a href="https://github.com/Suyashhh-Yadav/Kick-starters_crowdfunding_analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700"><i data-lucide="github" class="w-4 h-4"></i> View GitHub project</a>
+  </div>
+</header>
+<main class="pt-24 pb-16">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-mono font-semibold uppercase tracking-wider">Featured case study</span>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">Campaign data · 2009–2019</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">Kickstarter Crowdfunding Analysis</h1>
+      <p class="mt-3 text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">Funding goals show a steep gradient in outcomes—but the denominator matters.</p>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">I combined Python data cleaning, MySQL analysis and an Excel dashboard to explore campaign outcomes across the full dataset. A separate Tableau dashboard isolates the 2018 vs 2017 comparison, so its figures are kept distinct from the all-period analysis.</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-6 max-w-5xl">
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Campaign records</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">365,892</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Successful-state share</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">38.35%</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Pledged · all records</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">$4.76B</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Average duration</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">34.17d</div></div>
+    </div>
+
+    <div class="app-frame mt-7">
+      <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span class="text-[10px] sm:text-xs font-mono text-slate-500">TABLEAU · 2018 VS 2017</span><span class="text-[10px] text-slate-400 hidden sm:block">Year-filtered dashboard screenshot</span></div>
+      <img src="assets/images/dashboard_crowdfunding_2018.jpg" alt="Kickstarter Tableau dashboard comparing 2018 with 2017" class="w-full h-auto block bg-slate-100">
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4">
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">2018 projects</div><div class="text-xl sm:text-2xl font-extrabold mt-1">37,410</div><div class="text-xs text-rose-700 mt-1">−20.21% vs 2017</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Amount raised</div><div class="text-xl sm:text-2xl font-extrabold mt-1">$473M</div><div class="text-xs text-rose-700 mt-1">−20.47% vs 2017</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Backers</div><div class="text-xl sm:text-2xl font-extrabold mt-1">5.656M</div><div class="text-xs text-slate-500 mt-1">Tableau view</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Success rate</div><div class="text-xl sm:text-2xl font-extrabold mt-1">45.35%</div><div class="text-xs text-slate-500 mt-1">2018 filtered view</div></div>
+    </div>
+    <p class="text-[11px] text-slate-500 mt-2">This is a separate 2018 vs 2017 Tableau view; its figures are not combined with the full-period Excel KPIs below.</p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 sm:mt-14">
+    <div class="max-w-3xl mb-6"><div class="eyebrow mb-2">The investigation</div><h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Three patterns in campaign outcomes</h2><p class="text-sm text-slate-600 mt-2">These views use the Excel dashboard and SQL definitions. “Successful-state share” is deliberately used instead of completed-only conversion because all records remain in each denominator.</p></div>
+    <div class="space-y-4">
+      <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div class="lg:col-span-4">
+          <div class="eyebrow">01 / Goal sizing</div>
+          <h3 class="text-xl font-bold tracking-tight mt-2">How does successful-state share change across goal bands?</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">The dashboard reports <strong class="text-slate-900">52.22%</strong> in the under-$1K band, compared with <strong class="text-slate-900">1.42%</strong> in the highest displayed goal band. The pattern is strongly non-linear across the seven bands.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Goal size is associated with different outcome mixes. This can inform creator planning conversations, but it does not prove that reducing a goal by itself causes a campaign to succeed.</p></div>
+        </div>
+        <div class="lg:col-span-8"><div class="chart-frame"><img src="assets/images/kickstarter-goal-band-success.png" alt="Lollipop chart showing successful-state share declining across seven campaign goal bands" loading="lazy"></div><p class="text-[10px] text-slate-400 mt-1.5">SQL denominator is all project records in each band, including live, failed and other states. The dashboard labels the highest band $1M–$10M; the SQL uses a >$1M catch-all, so the upper boundary needs harmonising.</p></div>
+      </article>
+
+      <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div class="lg:col-span-4">
+          <div class="eyebrow">02 / Outcome mix</div>
+          <h3 class="text-xl font-bold tracking-tight mt-2">What does the full campaign outcome mix look like?</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Across <strong class="text-slate-900">365,892 records</strong>, <strong class="text-slate-900">140,313</strong> are marked successful—<strong class="text-slate-900">38.35%</strong> of all records. Failed campaigns account for 188,239 records.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">This is the overall dataset outcome mix, not a completed-campaign success rate. Live and other states remain in the denominator, so the metric describes the dataset snapshot rather than a finalised conversion cohort.</p></div>
+        </div>
+        <div class="lg:col-span-8"><div class="chart-frame"><img src="assets/images/kickstarter-outcome-mix.png" alt="Stacked outcome mix across 365,892 Kickstarter campaign records" loading="lazy"></div><p class="text-[10px] text-slate-400 mt-1.5">Counts transcribed from the all-period Excel dashboard; categories sum to 365,892.</p></div>
+      </article>
+
+      <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div class="lg:col-span-4">
+          <div class="eyebrow">03 / Trend over time</div>
+          <h3 class="text-xl font-bold tracking-tight mt-2">How did the successful-state share move year by year?</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">The annual series sits around 43–45% in 2009–2013, drops to 31.60% in 2015, then recovers to 44.25% in 2018. The displayed 2019 result is 3.09%.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">The 2019 point is treated as a coverage warning, not a collapse: the dataset cut-off has not been verified. Year-to-year comparisons should use complete and comparable periods.</p></div>
+        </div>
+        <div class="lg:col-span-8"><div class="chart-frame"><img src="assets/images/kickstarter-yearly-success-trend.png" alt="Line chart of annual Kickstarter successful-state share from 2009 to 2019, with 2019 flagged" loading="lazy"></div><p class="text-[10px] text-slate-400 mt-1.5">Annual successful-state share from the Excel dashboard. 2019 needs a date-coverage check before interpretation.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12">
+    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+      <div class="eyebrow mb-2">How the analysis was built</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div><h3 class="text-sm font-bold">Python and MySQL</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Cleaned numeric fields and dates, normalised missing values, loaded campaign records into MySQL, and joined project, category, creator, location and calendar dimensions for outcome and time-based analysis.</p></div>
+        <div><h3 class="text-sm font-bold">Excel and Tableau</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Built a full-period Excel KPI dashboard and a separate Tableau year-over-year view to compare project volume, amount raised, backers and success-rate movement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12">
+    <div class="eyebrow mb-2">Full-period view · 2009–2019</div>
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">The full campaign picture in Excel</h2>
+    <p class="text-sm text-slate-600 mt-2 max-w-3xl">The Excel dashboard supports the all-period goal-band, outcome-mix and annual trend analysis shown above.</p>
+    <div class="app-frame mt-5">
+      <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span class="text-[10px] sm:text-xs font-mono text-slate-500">EXCEL · FULL CAMPAIGN DATASET</span><span class="text-[10px] text-slate-400 hidden sm:block">Original full-period dashboard screenshot</span></div>
+      <img src="assets/images/dashboard_kickstarter_excel.jpg" alt="Kickstarter full-period Excel crowdfunding dashboard" class="w-full h-auto block bg-slate-100">
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+    <p class="text-xs text-slate-500 leading-relaxed border-t border-slate-200 pt-5"><strong class="text-slate-700">Scope and limitations:</strong> Goal-band and annual percentages use all project records in the denominator, including live and other non-success states. The README's earlier under-$1K estimate (~62%) conflicts with the Excel dashboard's 52.22%; this page uses the dashboard value. The highest goal-band boundary differs between the dashboard label and SQL catch-all. The 2019 year requires coverage verification. The 2018 Tableau metrics are kept separate from the full-period Excel dashboard.</p>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+    <span>Kickstarter Crowdfunding Analysis · Campaign dataset 2009–2019</span><a href="index.html#dashboards" class="font-semibold hover:text-blue-700">Back to portfolio</a>
+  </footer>
+</main>
+<script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>

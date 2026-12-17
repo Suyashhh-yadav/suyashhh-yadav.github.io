@@ -522,194 +522,75 @@
           </div>
 
           <!-- ==================== PROJECT 2: OLIST E-COMMERCE ==================== -->
-          <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
-            
-            <!-- Left Narrative (5 Cols) -->
-            <div class="lg:col-span-5 space-y-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">Power BI</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">MySQL</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">DAX YTD vs PYTD</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Logistics EDA</span>
-              </div>
+<div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+  <div class="lg:col-span-5 space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200">Power BI</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">MySQL</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">DAX / KPI analysis</span>
+    </div>
+    <h3 class="text-2xl font-bold text-slate-950 tracking-tight">Olist E-Commerce Analysis</h3>
+    <p class="text-sm text-slate-600 leading-relaxed"><strong>Business Question:</strong> How did marketplace sales move, when was payment value concentrated, and how did delivery experience vary with customer review scores?</p>
+    <div class="grid grid-cols-2 gap-3 py-1">
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">ORDERS IN DATASET</div><div class="text-lg font-bold text-slate-900 font-mono">99,441</div></div>
+      <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100"><div class="text-xs text-blue-800 font-mono">2018 YTD CHANGE</div><div class="text-lg font-bold text-blue-900 font-mono">+20.5%</div></div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">PAYMENT VALUE · FULL DATA</div><div class="text-lg font-bold text-slate-900 font-mono">R$15.74M</div></div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">1★ VS 5★ DELIVERY</div><div class="text-lg font-bold text-slate-900 font-mono">21d / 11d</div></div>
+    </div>
+    <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+      <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Sales:</strong> 2018 YTD sales were R$8.57M vs R$7.11M in the prior-year view, a R$1.46M increase.</span></div>
+      <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Experience:</strong> 1-star reviews aligned with 21 average delivery days; 5-star reviews aligned with 11 days. Association, not causation.</span></div>
+      <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Purchase timing:</strong> Payment value split was approximately 77% weekday and 23% weekend.</span></div>
+    </div>
+    <p class="text-[11px] text-slate-500"><strong>Scope:</strong> 2018 YTD and all-record payment splits are different views. Monetary values are shown in BRL.</p>
+    <div class="pt-2 flex flex-wrap items-center gap-2">
+      <a href="olist-ecommerce-analysis.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-blue-700 transition-all"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Read case study</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+      <a href="https://github.com/Suyashhh-Yadav/Olist_Store_Analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-all"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>View GitHub project</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+    </div>
+  </div>
+  <div class="lg:col-span-7">
+    <div class="studio-frame lightbox-trigger cursor-zoom-in" data-img="assets/images/dashboard_olist_store.jpg" data-title="Olist Store Sales Performance Dashboard">
+      <div class="window-header"><div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div><span class="text-xs font-mono text-slate-500 font-medium">POWER BI · OLIST STORE SALES PERFORMANCE</span><i data-lucide="maximize-2" class="w-3.5 h-3.5 text-slate-400"></i></div>
+      <div class="relative group bg-slate-100 overflow-hidden"><img src="assets/images/dashboard_olist_store.jpg" alt="Olist Store Sales Performance Power BI dashboard" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"><div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center"><span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-900/80 text-white text-xs font-semibold">Inspect dashboard</span></div></div>
+    </div>
+  </div>
+</div>
 
-              <h3 class="text-2xl font-bold text-slate-950 tracking-tight">
-                Olist E-Commerce Marketplace Sales & Operations
-              </h3>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                <strong>Business Question:</strong> Which shipping bottlenecks, product categories, and payment patterns drive Olist's 99,441-order marketplace performance and customer review scores?
-              </p>
-
-              <!-- Key Metrics Grid -->
-              <div class="grid grid-cols-2 gap-3 py-2">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">YTD Revenue (2018)</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">R$8.57M</div>
-                </div>
-                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                  <div class="text-xs text-emerald-800 font-mono">YoY Growth (vs PYTD)</div>
-                  <div class="text-lg font-bold text-emerald-900 font-mono">+20.5% (+R$1.46M)</div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">Overall Avg Delivery</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">12.5 Days</div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">Avg Order Value</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">R$158.33</div>
-                </div>
-              </div>
-
-              <!-- Key Insights List -->
-              <div class="space-y-2 text-xs text-slate-600">
-                <div class="flex items-start gap-2">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span><strong>What the Finding Means:</strong> 1-star orders averaged 21 delivery days vs. 11 days for 5-star orders (<code>pet_shop</code> averaged 11.34 days); delivery delays strongly coincide with poor ratings. <code>health_beauty</code> (R$875K) and <code>watches_gifts</code> (R$759K) led YTD sales, and credit cards drove +R$1.23M of the +R$1.46M YoY growth (~75K credit card orders across the dataset).</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span><strong>Recommendation:</strong> Track carrier SLAs outside São Paulo (65.16% of orders) to catch in-transit delays early, and concentrate promotions on weekday demand (R$12.16M vs. R$3.58M weekend).</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <i data-lucide="info" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
-                  <span><strong>Limitations:</strong> Currency is BRL (<code>R$</code>); 2018 YTD is a partial year; correlation does not prove causation.</span>
-                </div>
-              </div>
-
-              <div class="pt-2 flex items-center gap-3">
-                <a href="https://github.com/Suyashhh-yadav/Olist_Store_Analysis" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all">
-                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                  <span>View GitHub Project</span>
-                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Dashboard Studio Window (7 Cols) -->
-            <div class="lg:col-span-7">
-              <div class="studio-frame lightbox-trigger cursor-zoom-in" data-img="assets/images/dashboard_olist_store.jpg" data-title="Olist Brazilian E-Commerce Sales & Operations Performance">
-                <div class="window-header">
-                  <div class="window-dots">
-                    <span class="dot dot-red"></span>
-                    <span class="dot dot-yellow"></span>
-                    <span class="dot dot-green"></span>
-                  </div>
-                  <span class="text-xs font-mono text-slate-500 font-medium">Power BI · Olist_Store_Sales_Performance.pbit</span>
-                  <div class="flex items-center gap-1 text-slate-400 text-xs">
-                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  </div>
-                </div>
-                <div class="relative group bg-slate-100 overflow-hidden">
-                  <img src="assets/images/dashboard_olist_store.jpg" alt="Olist Store Sales Performance Dashboard" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
-                  <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
-                      <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                      <span>Inspect Full HD Dashboard</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- ==================== PROJECT 3: KICKSTARTER COMBINED (10-YEAR EXCEL & 2018 TABLEAU) ==================== -->
-          <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
-            
-            <!-- Left Narrative (5 Cols) -->
-            <div class="lg:col-span-5 space-y-4">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-green-50 text-green-700 text-xs font-semibold border border-green-200">Excel</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold border border-purple-200">Tableau</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">MySQL &amp; Python ETL</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">2009–2019 + 2018 Slice</span>
-              </div>
-
-              <h3 class="text-2xl font-bold text-slate-950 tracking-tight">
-                Kickstarter Crowdfunding Analysis: 10-Year Excel &amp; 2018 Tableau
-              </h3>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                <strong>Business Question:</strong> Across 2009–2019 (and the 2018 vs. 2017 slice), how do goal sizing, campaign duration, and category concentration relate to crowdfunding success?
-              </p>
-
-              <!-- Key Metrics Grid -->
-              <div class="grid grid-cols-2 gap-3 py-2">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">10-Yr Campaigns</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">365,892</div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">10-Yr Capital Raised</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">$4.76B (44.5M Backers)</div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">10-Yr Success / Duration</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">38.35% · 34.17d</div>
-                </div>
-                <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100">
-                  <div class="text-xs text-purple-800 font-mono">2018 Slice (Tableau)</div>
-                  <div class="text-lg font-bold text-purple-900 font-mono">37,410 ($473M · 45.35%)</div>
-                </div>
-              </div>
-
-              <!-- Key Insights List -->
-              <div class="space-y-2 text-xs text-slate-600">
-                <div class="flex items-start gap-2">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span><strong>What the Finding Means:</strong> Smaller goals ($1–$1K) succeeded at <strong>52.22%</strong> vs. <strong>1.42%</strong> for $1M–$10M; among top-10 categories, Product Design (34.52%) and Tabletop Games (23.05%) captured the largest share of pledged dollars. In the 2018 Tableau slice (5.66M backers), volume dipped YoY (-20.21% projects, -20.47% raised), while Tabletop Games (1.78M backers) and creators like CMON ($8.42M) led.</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span><strong>Recommendation:</strong> Use milestone-based launches with achievable initial goals ($1K–$50K) and ~30-day durations rather than single oversized targets.</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <i data-lucide="info" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
-                  <span><strong>Limitations:</strong> 2019 (3.09%) is a partial year; 10-year metrics reflect the full 2009–2019 Excel workbook while 2018 metrics reflect the 2018 vs. 2017 Tableau slice.</span>
-                </div>
-              </div>
-
-              <div class="pt-2 flex flex-wrap items-center gap-3">
-                <a href="https://github.com/Suyashhh-yadav/Kick-starters_crowdfunding_analysis" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all">
-                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                  <span>View Repository &amp; Workbooks</span>
-                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                </a>
-                <button type="button" class="lightbox-trigger inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-50 text-purple-700 text-xs font-semibold border border-purple-200 hover:bg-purple-100 transition-all" data-img="assets/images/dashboard_crowdfunding_2018.jpg" data-title="Crowdfunding Performance | 2018 vs 2017 Tableau Dashboard">
-                  <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                  <span>Inspect 2018 Tableau View</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Right Dashboard Studio Window (7 Cols) -->
-            <div class="lg:col-span-7">
-              <div class="studio-frame lightbox-trigger cursor-zoom-in" data-img="assets/images/dashboard_kickstarter_excel.jpg" data-title="Kickstarter's Crowdfunding — 10-Year Advanced Excel Analytics Dashboard">
-                <div class="window-header">
-                  <div class="window-dots">
-                    <span class="dot dot-red"></span>
-                    <span class="dot dot-yellow"></span>
-                    <span class="dot dot-green"></span>
-                  </div>
-                  <span class="text-xs font-mono text-slate-500 font-medium">Excel &amp; Tableau · Crowdfunding_excel_work.xlsx</span>
-                  <div class="flex items-center gap-1 text-slate-400 text-xs">
-                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  </div>
-                </div>
-                <div class="relative group bg-slate-100 overflow-hidden">
-                  <img src="assets/images/dashboard_kickstarter_excel.jpg" alt="Kickstarter 10-Year Excel Dashboard" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
-                  <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
-                      <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                      <span>Inspect Full HD Dashboard</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          <!-- ==================== PROJECT 3: KICKSTARTER CROWDFUNDING ==================== -->
+<div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+  <div class="lg:col-span-5 space-y-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200">Excel</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Tableau</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">MySQL / Python ETL</span>
+    </div>
+    <h3 class="text-2xl font-bold text-slate-950 tracking-tight">Kickstarter Crowdfunding Analysis</h3>
+    <p class="text-sm text-slate-600 leading-relaxed"><strong>Business Question:</strong> How do funding goals, campaign outcomes and year-level trends differ across the Kickstarter campaign dataset?</p>
+    <div class="grid grid-cols-2 gap-3 py-1">
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">CAMPAIGN RECORDS</div><div class="text-lg font-bold text-slate-900 font-mono">365,892</div></div>
+      <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100"><div class="text-xs text-blue-800 font-mono">SUCCESSFUL-STATE SHARE</div><div class="text-lg font-bold text-blue-900 font-mono">38.35%</div></div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">PLEDGED · FULL DATA</div><div class="text-lg font-bold text-slate-900 font-mono">$4.76B</div></div>
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">UNDER $1K GOAL BAND</div><div class="text-lg font-bold text-slate-900 font-mono">52.22%</div></div>
+    </div>
+    <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+      <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Goal sizing:</strong> Successful-state share ranged from 52.22% in the under-$1K band to 1.42% in the highest displayed band.</span></div>
+      <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Outcomes:</strong> 140,313 of 365,892 records were marked successful. The 38.35% denominator includes live and other non-success states.</span></div>
+      <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Separate 2018 view:</strong> Tableau reports 37,410 projects and $473M raised, down 20.21% and 20.47% vs 2017.</span></div>
+    </div>
+    <p class="text-[11px] text-slate-500"><strong>Scope:</strong> Full-period Excel dashboard and 2018 vs 2017 Tableau view are kept separate. Goal-band denominator includes all records.</p>
+    <div class="pt-2 flex flex-wrap items-center gap-2">
+      <a href="kickstarter-crowdfunding-analysis.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-blue-700 transition-all"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Read case study</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+      <a href="https://github.com/Suyashhh-Yadav/Kick-starters_crowdfunding_analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-all"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>View GitHub project</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+    </div>
+  </div>
+  <div class="lg:col-span-7">
+    <div class="studio-frame lightbox-trigger cursor-zoom-in" data-img="assets/images/dashboard_crowdfunding_2018.jpg" data-title="Kickstarter Tableau Dashboard · 2018 vs 2017">
+      <div class="window-header"><div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div><span class="text-xs font-mono text-slate-500 font-medium">TABLEAU · KICKSTARTER 2018 VS 2017</span><i data-lucide="maximize-2" class="w-3.5 h-3.5 text-slate-400"></i></div>
+      <div class="relative group bg-slate-100 overflow-hidden"><img src="assets/images/dashboard_crowdfunding_2018.jpg" alt="Kickstarter Tableau dashboard comparing 2018 with 2017" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"><div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center"><span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-900/80 text-white text-xs font-semibold">Inspect dashboard</span></div></div>
+    </div>
+    <div class="flex justify-end mt-2"><button type="button" class="lightbox-trigger text-xs font-semibold text-slate-600 hover:text-blue-700 flex items-center gap-1.5" data-img="assets/images/dashboard_kickstarter_excel.jpg" data-title="Kickstarter Full-Period Excel Dashboard"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Inspect full-period Excel dashboard</button></div>
+  </div>
+</div>
 
           <!-- ==================== PROJECT 4: SQL E-COMMERCE WAREHOUSE EDA ==================== -->
           <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
