@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental Business Analytics | Suyash Yadav</title>
+  <meta name="description" content="A concise synthetic-data rental business case study covering collections, failed payments, post-closure payment exceptions and a Streamlit KPI reporting workflow.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"','system-ui','sans-serif'], mono: ['"JetBrains Mono"','monospace'] } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { --ink:#252525; --muted:#686868; --line:#DADADA; --blue:#4779A8; --green:#3F806B; --red:#B51218; --grid:#EAEAEA; }
+    body { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+    .glass-nav { background:rgba(255,255,255,.92); backdrop-filter:blur(16px); border-bottom:1px solid rgba(218,218,218,.9); }
+    .eyebrow { font:600 10px "JetBrains Mono",monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+    .app-frame { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 5px 18px rgba(37,37,37,.05); }
+    .window-bar { min-height:39px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 13px; border-bottom:1px solid #EAEAEA; }
+    .dots { display:flex; gap:5px; flex-shrink:0; }
+    .dots i { width:8px; height:8px; border-radius:50%; display:block; background:#cbd5e1; }
+    .dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+    .investigation { border:1px solid var(--line); border-radius:16px; background:#fff; padding:18px; transition:border-color .2s ease,box-shadow .2s ease; }
+    .investigation:hover { border-color:#bccbd9; box-shadow:0 8px 22px rgba(37,37,37,.055); }
+    .chart-frame { width:100%; aspect-ratio:20/9; background:#fff; border:1px solid #E6E6E6; border-radius:10px; overflow:hidden; display:flex; align-items:center; }
+    .chart-frame img { display:block; width:100%; height:100%; object-fit:contain; }
+    .fact { border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; }
+    @media(max-width:767px){ .investigation{padding:14px}.chart-frame{aspect-ratio:16/10} }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="index.html#dashboards" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to portfolio</a>
+      <a href="https://github.com/Suyashhh-yadav/rental-business-analytics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition-colors"><i data-lucide="github" class="w-4 h-4"></i> View project code</a>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16">
+    <!-- Project overview -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-mono font-semibold uppercase tracking-wider">Featured case study</span>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Independent synthetic-data project</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">Rental Business Analytics</h1>
+        <p class="mt-3 text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">I followed the customer, the rental and the payment—then checked where the records stopped lining up.</p>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">The goal was to answer practical operations and finance questions from three connected tables: where collections were moving, where payment failures were concentrated, and which rental records needed a closure-to-payment check.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mt-6 max-w-3xl">
+        <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Customers</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">500</div></div>
+        <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Rentals</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">660</div></div>
+        <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Payment records</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">2,155</div></div>
+      </div>
+
+      <!-- Actual Streamlit application screenshot -->
+      <div class="app-frame mt-7">
+        <div class="window-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="text-[10px] sm:text-xs font-mono text-slate-500">STREAMLIT · WEEKLY PERFORMANCE</span>
+          <span class="text-[10px] text-slate-400 hidden sm:block">Actual application screenshot</span>
+        </div>
+        <img src="assets/images/rental-weekly-performance.webp" alt="Actual Rental Analytics Streamlit weekly performance dashboard" class="w-full h-auto block bg-slate-100">
+      </div>
+      <p class="text-[11px] text-slate-500 mt-2">The dashboard provides a weekly reporting view. The three investigations below use their own stated analysis periods and calculations.</p>
+    </section>
+
+    <!-- Three business investigations. The real-data charts use the dashboard's palette and plotting conventions. -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 sm:mt-14">
+      <div class="max-w-3xl mb-6">
+        <div class="eyebrow mb-2">The investigation</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Three questions. Three findings. Clear next steps.</h2>
+        <p class="text-sm text-slate-600 mt-2">Each chart is calculated from the project’s source tables and uses the same blue, green, red and white plotting style as the Streamlit dashboard.</p>
+      </div>
+
+      <div class="space-y-4">
+        <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-4">
+            <div class="eyebrow">01 / Collections</div>
+            <h3 class="text-xl font-bold tracking-tight mt-2">Where did collection momentum weaken?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Successful collections moved from <strong class="text-slate-900">₹275,840 in June</strong> to <strong class="text-slate-900">₹182,129 in October</strong>—a <strong class="text-rose-700">34% decline</strong>.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Business use</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">The city and category cuts narrow where Finance and Operations should investigate billing, rental activity and availability. They do not establish the cause of the decline.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="chart-frame"><img src="assets/images/rental-monthly-successful-collections.png" alt="Data-derived monthly successful collections chart, with October highlighted" loading="lazy"></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">Successful payment amounts grouped by payment month. January and November are partial months.</p>
+          </div>
+        </article>
+
+        <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-4">
+            <div class="eyebrow">02 / Payment reliability</div>
+            <h3 class="text-xl font-bold tracking-tight mt-2">Which tenure group carries the largest failed-payment value?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">The <strong class="text-slate-900">31–90 day</strong> tenure group contributed <strong class="text-slate-900">₹119,976</strong>, or <strong>53.8%</strong> of gross failed-payment value. Its transaction failure rate was 12.9%.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Business use</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Prioritise this group for follow-up analysis. Capture failure reasons, then test a targeted reminder or retry flow and measure subsequent successful payments.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="chart-frame"><img src="assets/images/rental-failed-payment-by-tenure.png" alt="Data-derived gross failed-payment value and failure rate by customer tenure" loading="lazy"></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">Gross attempted value, not confirmed permanent loss. Tenure is measured from signup date to payment date.</p>
+          </div>
+        </article>
+
+        <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-4">
+            <div class="eyebrow">03 / Rental closure</div>
+            <h3 class="text-xl font-bold tracking-tight mt-2">Do payment records stop when a rental is marked closed?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed"><strong class="text-slate-900">332 payment records</strong> appeared after recorded rental end dates across <strong class="text-slate-900">168 rentals</strong>. Of these, 293 were successful, totalling ₹297,807.</p>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Business use</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Reconcile closure dates against final invoices, installment schedules and payment obligations. Treat these as exceptions to investigate—not proof of overcollection.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8">
+            <div class="chart-frame"><img src="assets/images/rental-post-end-payment-exceptions.png" alt="Data-derived post-rental-end payment records stacked by successful and failed status" loading="lazy"></div>
+            <p class="text-[10px] text-slate-400 mt-1.5">Counts grouped by days after recorded rental end date; bars distinguish successful and failed attempts.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Supporting analysis without adding more charts -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+        <div class="eyebrow mb-2">Additional analysis</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <h3 class="text-sm font-bold">Customer payment cohorts</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Compared successful-payment activity by signup cohort, acquisition channel, city and first-rental category. Differences identify groups for further lifecycle investigation; they do not prove why customers stay or leave.</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Demand forecast baseline</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Compared simple weekly rental-start baselines on a holdout window. The best tested model still had 49.91% WAPE, so it remains a rough planning reference—not a reliable operating forecast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering proof and deep-dive link -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12">
+      <div class="eyebrow mb-2">The implementation</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Analysis connected to a repeatable reporting workflow.</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">
+        <div class="rounded-xl border border-slate-200 p-4"><div class="text-[10px] font-mono text-blue-700">01</div><div class="font-bold text-sm mt-1">Validate</div><p class="text-xs text-slate-500 mt-1">Keys, relationships, missingness and date rules.</p></div>
+        <div class="rounded-xl border border-slate-200 p-4"><div class="text-[10px] font-mono text-blue-700">02</div><div class="font-bold text-sm mt-1">Investigate</div><p class="text-xs text-slate-500 mt-1">Collections, payment patterns and cohorts.</p></div>
+        <div class="rounded-xl border border-slate-200 p-4"><div class="text-[10px] font-mono text-blue-700">03</div><div class="font-bold text-sm mt-1">Operationalise</div><p class="text-xs text-slate-500 mt-1">Reusable KPIs, QA release gate and weekly pipeline.</p></div>
+        <div class="rounded-xl border border-slate-200 p-4"><div class="text-[10px] font-mono text-blue-700">04</div><div class="font-bold text-sm mt-1">Communicate</div><p class="text-xs text-slate-500 mt-1">Streamlit reporting and management readout.</p></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-5">
+        <a href="https://github.com/Suyashhh-yadav/rental-business-analytics" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"><i data-lucide="github" class="w-4 h-4"></i> Explore notebooks, code &amp; tests</a>
+        <a href="https://github.com/Suyashhh-yadav/rental-business-analytics/blob/main/docs/architecture.svg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors">View engineering architecture <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">The public project package includes four notebooks, a Streamlit dashboard, reusable Python modules and 68 automated tests. The workflow is locally tested and scheduled; it is not a cloud production deployment.</p>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-9">
+      <p class="text-xs text-slate-500 leading-relaxed border-t border-slate-200 pt-5"><strong class="text-slate-700">Scope and limitations:</strong> The dataset is synthetic. Successful collections are payment-date cash activity, not accounting revenue. Failed-payment value is not confirmed loss; post-end payments do not prove overcollection; cohort differences are descriptive. The dashboard reads source files independently of the weekly pipeline publication.</p>
+    </section>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+      <span>Rental Business Analytics · Independent synthetic-data case study</span>
+      <a href="index.html#dashboards" class="font-semibold hover:text-blue-700">Back to Suyash Yadav’s portfolio</a>
+    </footer>
+  </main>
+  <script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>
