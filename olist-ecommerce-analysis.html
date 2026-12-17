@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olist E-Commerce Analysis | Suyash Yadav</title>
+  <meta name="description" content="Olist marketplace analysis covering 2018 YTD sales movement, delivery experience by review score, and weekday versus weekend payment value.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"JetBrains Mono"','monospace']}}}};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{--ink:#17243A;--muted:#5B6676;--line:#DCE3EC;--blue:#4472C4;--navy:#24416F;--green:#3E806A}
+    body{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+    .glass-nav{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .eyebrow{font:600 10px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+    .app-frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 5px 18px rgba(23,36,58,.05)}
+    .window-bar{min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;border-bottom:1px solid #EAEAEA}
+    .dots{display:flex;gap:5px;flex-shrink:0}.dots i{width:8px;height:8px;border-radius:50%;display:block;background:#cbd5e1}.dots i:first-child{background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
+    .investigation{border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px}
+    .chart-frame{width:100%;aspect-ratio:20/10;background:#fff;border:1px solid #E6EAF0;border-radius:10px;overflow:hidden;display:flex;align-items:center}
+    .chart-frame img{display:block;width:100%;height:100%;object-fit:contain}
+    .fact{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px}
+    @media(max-width:767px){.investigation{padding:14px}.chart-frame{aspect-ratio:16/10}}
+  </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+<header class="fixed top-0 inset-x-0 z-50 glass-nav">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href="index.html#dashboards" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-blue-700"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to portfolio</a>
+    <a href="https://github.com/Suyashhh-Yadav/Olist_Store_Analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700"><i data-lucide="github" class="w-4 h-4"></i> View GitHub project</a>
+  </div>
+</header>
+<main class="pt-24 pb-16">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] font-mono font-semibold uppercase tracking-wider">Featured case study</span>
+        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold">Brazilian marketplace · public dataset</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]">Olist E-Commerce Analysis</h1>
+      <p class="mt-3 text-xl sm:text-2xl font-bold text-blue-700 tracking-tight">Sales moved ahead of the prior-year view. The operational story sits in the delivery experience.</p>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">I used MySQL queries and a Power BI dashboard to examine marketplace sales, payment patterns, product categories, seller geography and delivery experience. The case study focuses on three questions that turn the dashboard into a practical business readout.</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-6 max-w-5xl">
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Orders in dataset</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">99,441</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Payment value · all records</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">R$15.74M</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">2018 YTD movement</div><div class="text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-700">+20.5%</div></div>
+      <div class="fact"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-500">Delivery · 1★ vs 5★</div><div class="text-2xl sm:text-3xl font-extrabold mt-1">21d / 11d</div></div>
+    </div>
+
+    <div class="app-frame mt-7">
+      <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span class="text-[10px] sm:text-xs font-mono text-slate-500">POWER BI · OLIST STORE SALES PERFORMANCE</span><span class="text-[10px] text-slate-400 hidden sm:block">Original dashboard screenshot</span></div>
+      <img src="assets/images/dashboard_olist_store.jpg" alt="Olist Store Sales Performance Power BI dashboard" class="w-full h-auto block bg-slate-100">
+    </div>
+    <p class="text-[11px] text-slate-500 mt-2">The original dashboard screenshot retains its original number formatting. This page presents marketplace monetary values in Brazilian real (R$). The YTD comparison is a selected 2018 dashboard view; the weekday/weekend split covers the broader dataset.</p>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 sm:mt-14">
+    <div class="max-w-3xl mb-6"><div class="eyebrow mb-2">The investigation</div><h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Three questions behind the dashboard</h2><p class="text-sm text-slate-600 mt-2">Each visual isolates one decision-relevant pattern. Values are shown in the same blue-led visual language as the Power BI dashboard.</p></div>
+    <div class="space-y-4">
+      <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div class="lg:col-span-4">
+          <div class="eyebrow">01 / Sales movement</div>
+          <h3 class="text-xl font-bold tracking-tight mt-2">Did the 2018 YTD view move ahead of the prior year?</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">The dashboard reports <strong class="text-slate-900">R$8.57M</strong> in 2018 YTD sales against <strong class="text-slate-900">R$7.11M</strong> in the prior-year comparison: a <strong class="text-emerald-700">R$1.46M increase (+20.5%)</strong>.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">The like-for-like YTD comparison establishes the scale and direction of movement. Category and seller-state cuts help frame where to investigate next; they do not explain the change by themselves.</p></div>
+        </div>
+        <div class="lg:col-span-8"><div class="chart-frame"><img src="assets/images/olist-ytd-sales-bridge.png" alt="Waterfall chart showing prior-year YTD sales of R$7.11 million, a R$1.46 million increase and 2018 YTD sales of R$8.57 million" loading="lazy"></div><p class="text-[10px] text-slate-400 mt-1.5">2018 selected YTD dashboard view. Monetary values are presented in BRL.</p></div>
+      </article>
+
+      <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div class="lg:col-span-4">
+          <div class="eyebrow">02 / Customer experience</div>
+          <h3 class="text-xl font-bold tracking-tight mt-2">How did delivery time vary with review score?</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Orders with a <strong class="text-slate-900">1-star review averaged 21 delivery days</strong>, compared with <strong class="text-slate-900">11 days for 5-star reviews</strong>. The dashboard also shows the order volume behind each rating.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">The pattern makes delivery reliability a sensible area for SLA and carrier-level investigation. It is an observed association, not proof that delivery time alone caused a review score.</p></div>
+        </div>
+        <div class="lg:col-span-8"><div class="chart-frame"><img src="assets/images/olist-review-delivery-combo.png" alt="Combination chart comparing order counts and average delivery days across review scores one to five" loading="lazy"></div><p class="text-[10px] text-slate-400 mt-1.5">Order counts are rounded from dashboard labels; delivery days are the average purchase-to-delivery interval by review score.</p></div>
+      </article>
+
+      <article class="investigation grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+        <div class="lg:col-span-4">
+          <div class="eyebrow">03 / Purchase behaviour</div>
+          <h3 class="text-xl font-bold tracking-tight mt-2">When was payment value concentrated?</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">The dashboard groups <strong class="text-slate-900">R$12.16M</strong> of payment value with weekday purchases and <strong class="text-slate-900">R$3.58M</strong> with weekend purchases—approximately <strong class="text-slate-900">77% / 23%</strong>.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100"><div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Why it matters</div><p class="text-xs text-slate-600 mt-1.5 leading-relaxed">The split is useful context for campaign timing and operational capacity planning. It describes payment value by purchase day, not incremental demand or a causal effect of weekday promotions.</p></div>
+        </div>
+        <div class="lg:col-span-8"><div class="chart-frame"><img src="assets/images/olist-weekday-payment-share.png" alt="100 percent stacked chart showing weekday and weekend shares of payment value" loading="lazy"></div><p class="text-[10px] text-slate-400 mt-1.5">Payment value grouped by the weekday or weekend of the order purchase date.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 sm:mt-12">
+    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+      <div class="eyebrow mb-2">How the analysis was built</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div><h3 class="text-sm font-bold">MySQL analysis</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Joined order, payment, review, product, seller and customer tables to examine purchase-day payment value, delivery intervals by review score, category sales and geographic distribution.</p></div>
+        <div><h3 class="text-sm font-bold">Power BI reporting</h3><p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Built a year-filtered sales view with YTD vs PYTD comparison, category treemap, seller-state table, payment-type breakdown and a delivery/review visual.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 mt-8">
+    <p class="text-xs text-slate-500 leading-relaxed border-t border-slate-200 pt-5"><strong class="text-slate-700">Scope and limitations:</strong> Review score and delivery time are descriptive associations. The 2018 YTD view and all-record weekday/weekend split are different scopes. In the repository's initial SQL schema, order items and payments are one-to-many with orders; using order_id alone as a primary key in those tables needs correction before treating the SQL load as lossless. This case study does not claim a production warehouse deployment or causal impact.</p>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+    <span>Olist E-Commerce Analysis · Public marketplace dataset</span><a href="index.html#dashboards" class="font-semibold hover:text-blue-700">Back to portfolio</a>
+  </footer>
+</main>
+<script>if(window.lucide)lucide.createIcons();</script>
+</body>
+</html>
