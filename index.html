@@ -478,96 +478,47 @@
 </div>
 <!-- END RENTAL BUSINESS ANALYTICS PROJECT -->
 
-          <!-- ==================== PROJECT 1: ADVERTISING ROAS ==================== -->
+          <!-- ==================== PROJECT 1: ADVERTISING PERFORMANCE CASE STUDY ==================== -->
           <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
-            
-            <!-- Left Narrative (5 Cols) -->
             <div class="lg:col-span-5 space-y-4">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200">Power BI / DAX</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Python Verification</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200">Data Quality Audit</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Excel / Python checks</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200">ROAS sensitivity</span>
               </div>
-
-              <h3 class="text-2xl font-bold text-slate-950 tracking-tight">
-                Advertising Performance & ROAS Sensitivity Analysis
-              </h3>
-
-              <p class="text-sm text-slate-600 leading-relaxed">
-                <strong>Business Question:</strong> How is ad spend concentrated across accounts, and can headline ROAS (3.69x) on $54,641.80 reported revenue be trusted before reallocating budget?
-              </p>
-
-              <!-- Key Metrics Grid -->
-              <div class="grid grid-cols-2 gap-3 py-2">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">Blended ROAS</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">3.69x</div>
-                </div>
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <div class="text-xs text-slate-500 font-mono">Total Ad Spend</div>
-                  <div class="text-lg font-bold text-slate-900 font-mono">$14,825.74</div>
-                </div>
-                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                  <div class="text-xs text-emerald-800 font-mono">Reported Revenue</div>
-                  <div class="text-lg font-bold text-emerald-900 font-mono">$54,641.80</div>
-                </div>
-                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
-                  <div class="text-xs text-amber-800 font-mono">Zero-Spend Days</div>
-                  <div class="text-lg font-bold text-amber-900 font-mono">7 Days ($5,585.30)</div>
-                </div>
+              <h3 class="text-2xl font-bold text-slate-950 tracking-tight">Advertising Performance Analysis</h3>
+              <p class="text-sm text-slate-600 leading-relaxed"><strong>Business Question:</strong> Is the reported 3.69x ROAS reliable enough to guide a budget decision?</p>
+              <div class="grid grid-cols-2 gap-3 py-1">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">BLENDED ROAS</div><div class="text-lg font-bold text-slate-900 font-mono">3.69x</div></div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><div class="text-xs text-slate-500 font-mono">TOTAL AD SPEND</div><div class="text-lg font-bold text-slate-900 font-mono">$14,825.74</div></div>
+                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100"><div class="text-xs text-emerald-800 font-mono">REPORTED REVENUE</div><div class="text-lg font-bold text-emerald-900 font-mono">$54,641.80</div></div>
+                <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100"><div class="text-xs text-amber-800 font-mono">ZERO-SPEND DAYS</div><div class="text-lg font-bold text-amber-900 font-mono">7 · 6 WITH REVENUE</div></div>
               </div>
-
-              <!-- Key Insights List -->
-              <div class="space-y-2 text-xs text-slate-600">
-                <div class="flex items-start gap-2">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span><strong>What the Finding Means:</strong> 7 zero-spend days (Sep 2–9) included 6 days with $5,585.30 (10.2%) in reported revenue, and the week of Aug 31 ($13.94 spend, $7,620.96 revenue) spiked to 546.70x ROAS; excluding the week-1 outlier and remaining zero-spend revenue lowers blended ROAS from 3.69x to 3.06x (3.31x excl. zero-spend revenue alone; 3.17x excl. week 1). Account <code>182-638-5625</code> drove 66.6% of spend ($9,873.39) at 2.94x ROAS, while <code>316-360-7919</code> drove 28.2% ($4,177.11) at 3.21x. Weekly ROAS declined from 4.72x (Sep 6) to 2.86x (Sep 13) as spend scaled, stabilizing at 3.08x (Sep 20) and 3.12x (Sep 27); Sep 13 hit 0.84x ($1,021.65 spend, $853.74 revenue).</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                  <span><strong>Attribution Checks &amp; Recommendation:</strong> Evaluated zero-spend revenue against attribution lag, organic spillover, and missing spend-ingestion hypotheses (root cause cannot be isolated without click-to-conversion timestamps). Recommended auditing attribution windows, resolving the combined account record (<code>316-360-7919, 437-078-8891</code>: $689.63 spend, 2.04x ROAS), and monitoring account <code>182-638-5625</code> before scaling spend.</span>
-                </div>
-                <div class="flex items-start gap-2">
-                  <i data-lucide="info" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
-                  <span><strong>Limitations:</strong> Covers Sep 1–30, 2026; $500/day pacing line is an assumed daily target; ROAS excludes margins/COGS; linked GitHub repo uses a separate synthetic October dataset to keep source data private.</span>
-                </div>
+              <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+                <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Efficiency:</strong> A partial week produced 546.70x ROAS on only $13.94 spend; subsequent weekly results sat between 2.86x and 4.72x.</span></div>
+                <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Concentration:</strong> One account group used 66.6% of spend at 2.94x, while smaller and unresolved rows carried a disproportionate share of reported revenue.</span></div>
+                <div class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i><span><strong>Attribution:</strong> Six zero-spend dates recorded $5,585.30 revenue (10.2% of the monthly total); excluding it as a sensitivity check moves ROAS to 3.31x.</span></div>
               </div>
-
+              <p class="text-[11px] text-slate-500"><strong>Scope:</strong> Original September 2026 assessment analysis. The source workbook is not published; only aggregate findings are shown.</p>
               <div class="pt-2 flex items-center gap-3">
-                <a href="https://github.com/Suyashhh-yadav/advertising-performance-analysis" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-all">
-                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                  <span>View Repository &amp; analysis.py</span>
-                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                </a>
+                <a href="advertising-performance-analysis.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-blue-700 transition-all"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Read case study</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
+                <a href="https://github.com/Suyashhh-yadav/advertising-performance-analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:border-slate-400 hover:bg-slate-50 transition-all"><i data-lucide="github" class="w-3.5 h-3.5"></i><span>View GitHub repo</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
               </div>
             </div>
-
-            <!-- Right Dashboard Studio Window (7 Cols) -->
             <div class="lg:col-span-7">
               <div class="studio-frame lightbox-trigger cursor-zoom-in" data-img="assets/images/dashboard_advertising_roas.jpg" data-title="Advertising Performance & ROAS Dashboard (September 2026)">
                 <div class="window-header">
-                  <div class="window-dots">
-                    <span class="dot dot-red"></span>
-                    <span class="dot dot-yellow"></span>
-                    <span class="dot dot-green"></span>
-                  </div>
+                  <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
                   <span class="text-xs font-mono text-slate-500 font-medium">Power BI · Advertising Performance &amp; ROAS (Sep 2026)</span>
-                  <div class="flex items-center gap-1 text-slate-400 text-xs">
-                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                  </div>
+                  <div class="flex items-center gap-1 text-slate-400 text-xs"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></div>
                 </div>
                 <div class="relative group bg-slate-100 overflow-hidden">
-                  <img src="assets/images/dashboard_advertising_roas.jpg" alt="Advertising Performance & ROAS Dashboard" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
-                  <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center">
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg">
-                      <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
-                      <span>Inspect Full HD Dashboard</span>
-                    </span>
-                  </div>
+                  <img src="assets/images/dashboard_advertising_roas.jpg" alt="September 2026 Power BI advertising performance and ROAS dashboard" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                  <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors flex items-center justify-center"><span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-slate-900/80 backdrop-blur text-white text-xs font-semibold flex items-center gap-1.5 shadow-lg"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Inspect dashboard</span></div>
                 </div>
               </div>
+              <p class="text-[11px] text-slate-400 mt-2 text-right">Original September 2026 assessment dashboard · source workbook not published</p>
             </div>
-
           </div>
 
           <!-- ==================== PROJECT 2: OLIST E-COMMERCE ==================== -->
