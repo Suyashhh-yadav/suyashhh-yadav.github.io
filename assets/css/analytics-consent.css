@@ -1,0 +1,26 @@
+.portfolio-consent[hidden] { display: none !important; }
+.portfolio-consent {
+  position: fixed; z-index: 200; left: 20px; right: 20px; bottom: 20px;
+  max-width: 760px; margin: 0 auto; display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 22px; padding: 18px 20px;
+  background: rgba(255,255,255,.98); color: #17243A;
+  border: 1px solid #D9E0E8; border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(15,23,42,.18);
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.portfolio-consent__copy { min-width: 0; }
+.portfolio-consent__copy strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
+.portfolio-consent__copy p { margin: 6px 0 7px; color: #586579; font-size: 12px; line-height: 1.55; }
+.portfolio-consent__privacy { color: #245A9A; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.portfolio-consent__actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+.portfolio-consent__actions button { appearance: none; border-radius: 999px; padding: 9px 13px; font: 700 11px "Plus Jakarta Sans",system-ui,sans-serif; cursor: pointer; white-space: nowrap; }
+.portfolio-consent__accept { border: 1px solid #17243A; background: #17243A; color: #fff; }
+.portfolio-consent__accept:hover { background: #24416F; }
+.portfolio-consent__reject { border: 1px solid #CBD5E1; background: #fff; color: #334155; }
+.portfolio-consent__reject:hover { background: #F1F5F9; }
+.portfolio-consent button:focus-visible, .portfolio-consent a:focus-visible { outline: 3px solid #60A5FA; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .portfolio-consent { left: 10px; right: 10px; bottom: 10px; display: block; padding: 15px; }
+  .portfolio-consent__actions { margin-top: 12px; }
+  .portfolio-consent__actions button { flex: 1; }
+}

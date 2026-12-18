@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy & Analytics | Suyash Yadav</title>
+  <meta name="description" content="How this portfolio uses optional Google Analytics and how visitors can manage their analytics preference.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','system-ui','sans-serif'],mono:['"JetBrains Mono"','monospace']}}}};</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/analytics-consent.css">
+</head>
+<body class="bg-white text-slate-900 antialiased">
+  <header class="border-b border-slate-200"><div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"><a href="index.html" class="text-sm font-semibold text-slate-700 hover:text-blue-700">← Back to portfolio</a><span class="text-xs font-mono text-slate-500">PRIVACY &amp; ANALYTICS</span></div></header>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-xs font-mono uppercase tracking-widest text-blue-700">Visitor information</div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-3">Privacy &amp; Analytics</h1>
+    <p class="text-sm text-slate-600 mt-4 leading-relaxed">This portfolio uses optional Google Analytics 4 to understand how visitors discover and use the site. Analytics is not loaded until you choose “Accept analytics”. You can reject it or change your choice at any time.</p>
+    <section class="mt-8 p-5 rounded-2xl border border-slate-200"><h2 class="font-bold text-lg">What optional analytics measures</h2><p class="text-sm text-slate-600 mt-2 leading-relaxed">If you accept, Google Analytics may process information such as pages viewed, approximate location for reporting, browser and device details, referral source, and interactions with portfolio elements. Analytics may use first-party cookies or similar browser storage to distinguish visits and sessions.</p><p class="text-sm text-slate-600 mt-3 leading-relaxed">This site records events such as resume-link clicks, GitHub-link clicks, case-study views, dashboard-preview clicks and contact actions. Google Analytics is used for aggregate portfolio measurement, not to identify individual visitors.</p></section>
+    <section class="mt-5 p-5 rounded-2xl border border-slate-200"><h2 class="font-bold text-lg">What is not sent to Google Analytics</h2><ul class="list-disc pl-5 mt-2 space-y-2 text-sm text-slate-600"><li>Your name, email address, LinkedIn URL or contact-form message.</li><li>Information typed into the contact form.</li><li>Device fingerprints or attempts to identify anonymous visitors.</li></ul><p class="text-sm text-slate-600 mt-3 leading-relaxed">The contact form prepares an email through your own email application. Any details you choose to include are sent to the portfolio owner by you, not to Google Analytics.</p></section>
+    <section class="mt-5 p-5 rounded-2xl border border-slate-200"><h2 class="font-bold text-lg">Your choice</h2><p class="text-sm text-slate-600 mt-2 leading-relaxed">Analytics is optional. Selecting “Reject” prevents the Google Analytics tag from loading. If you previously accepted, you can change your choice below; future analytics collection will be disabled after rejection.</p><div class="mt-4 flex flex-wrap gap-3"><button type="button" onclick="window.portfolioAnalyticsConsent && window.portfolioAnalyticsConsent.openSettings()" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-slate-700">Change analytics choice</button><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Google Privacy Policy ↗</a></div></section>
+    <section class="mt-5 p-5 rounded-2xl border border-slate-200"><h2 class="font-bold text-lg">Contact</h2><p class="text-sm text-slate-600 mt-2 leading-relaxed">For questions about this portfolio's analytics, contact <a href="mailto:suyashhh09@gmail.com" class="font-semibold text-blue-700 underline">suyashhh09@gmail.com</a>.</p><p class="text-xs text-slate-500 mt-3">Analytics provider: Google Analytics 4 (Google LLC). This notice describes the analytics configuration used on this portfolio and may be updated if the configuration changes.</p></section>
+  </main>
+  <footer class="max-w-4xl mx-auto px-4 sm:px-6 pb-10 text-xs text-slate-500">© 2026 Suyash Yadav · <a href="index.html" class="underline">Portfolio</a></footer>
+  <script src="assets/js/analytics.js" defer></script>
+</body>
+</html>
