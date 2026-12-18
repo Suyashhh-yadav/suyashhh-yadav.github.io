@@ -1,6 +1,16 @@
 // Main JavaScript for Suyash Yadav Portfolio
 
 document.addEventListener('DOMContentLoaded', () => {
+  // AUTO RESUME CACHE BUST START
+  // The PDF keeps one stable filename. A per-page URL token prevents stale cached copies.
+  const resumeCacheToken = Date.now().toString();
+  document.querySelectorAll('a[href*="Suyash_Yadav_Resume"]').forEach((link) => {
+    const resumeUrl = new URL('assets/docs/Suyash_Yadav_Resume.pdf', window.location.href);
+    resumeUrl.searchParams.set('v', resumeCacheToken);
+    link.href = resumeUrl.href;
+  });
+  // AUTO RESUME CACHE BUST END
+
   // 1. Mobile Menu Toggle
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
